@@ -382,6 +382,13 @@ def login(auth: LoginRequest):
         return {"status": "success", "token": "session-token-2026", "user": "Admin User"}
     raise HTTPException(status_code=401, detail="Invalid Username or Password.")
 
+@app.get("/", tags=["System"])
+def root():
+    return {
+        "status": "online",
+        "message": "Student Retention Intelligence Platform API is Running!",
+        "docs": "/docs"
+    }
 
 @app.get("/health", tags=["System"])
 def health_check():
