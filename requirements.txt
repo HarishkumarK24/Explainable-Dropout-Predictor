@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+numpy
+pandas
+xgboost
+shap
+scikit-learn
+sqlalchemy
+reportlab
+python-multipart
