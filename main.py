@@ -16,6 +16,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field, ConfigDict
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import precision_recall_curve
+from fastapi.responses import Response, PlainTextResponse, FileResponse
 
 # Database imports
 from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime
@@ -382,13 +383,9 @@ def login(auth: LoginRequest):
         return {"status": "success", "token": "session-token-2026", "user": "Admin User"}
     raise HTTPException(status_code=401, detail="Invalid Username or Password.")
 
-@app.get("/", tags=["System"])
-def root():
-    return {
-        "status": "online",
-        "message": "Student Retention Intelligence Platform API is Running!",
-        "docs": "/docs"
-    }
+@app.get("/", response_class=FileResponse, tags=["UI"])
+def serve_ui():
+    return FileResponse("index.html")
 
 @app.get("/health", tags=["System"])
 def health_check():
